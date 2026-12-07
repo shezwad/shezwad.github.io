@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff">
+  <meta name="description" content="Shehan Senavirathna, Ph.D. student at Rensselaer Polytechnic Institute. Research, experience, and publications in computer vision and video understanding.">
+  <title>Shehan Senavirathna · Computer Vision Research</title>
+  <style>
+    @font-face {
+      font-family: Geist;
+      src: url("./assets/geist.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --ink: #19222c;
+      --body: #2c3844;
+      --muted: #4f5a67;
+      --link: #205383;
+      --rule: #dbe1e6;
+      --surface: #f6f8fa;
+      --body-font: Geist, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--body); background: #fff; font: 1rem/1.58 var(--body-font); }
+    img, iframe { display: block; max-width: 100%; }
+    img { height: auto; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { color: var(--ink); line-height: 1.2; }
+    h1 { font-size: clamp(2.5rem, 5.7vw, 4rem); letter-spacing: -.054em; font-weight: 670; }
+    h2 { font-size: clamp(1.63rem, 3.6vw, 2rem); letter-spacing: -.037em; font-weight: 670; }
+    h3 { font-size: 1.13rem; letter-spacing: -.02em; font-weight: 690; }
+    a { color: var(--link); text-underline-offset: .19em; text-decoration-thickness: .065em; }
+    a:hover { color: #112e52; text-decoration-thickness: .13em; }
+    :focus-visible { outline: 3px solid #255f9a; outline-offset: 4px; }
+    a:focus-visible { border-radius: 2px; }
+    .wrap { width: min(calc(100% - 4.2rem), 67rem); margin-inline: auto; }
+    .skip { position: absolute; top: .6rem; left: .6rem; transform: translateY(-160%); background: #fff; z-index: 3; padding: .4rem .7rem; }
+    .skip:focus { transform: translateY(0); }
+    header { border-bottom: 1px solid var(--rule); }
+    .masthead { min-height: 3.9rem; display: flex; justify-content: space-between; align-items: center; gap: .45rem 1.15rem; }
+    .home { color: var(--ink); text-decoration: none; font-weight: 680; font-size: .97rem; }
+    nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .05rem clamp(.58rem, 2.2vw, 1.42rem); }
+    nav a { color: var(--body); text-decoration: none; padding-block: .4rem; font-weight: 570; font-size: .91rem; }
+    nav a:hover { text-decoration: underline; }
+    .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 15.25rem); align-items: start; gap: 1.3rem clamp(2rem,5vw,4.5rem); padding-block: clamp(2.35rem, 6.5vw, 4.1rem) 2.85rem; }
+    .affiliation { font-size: 1.12rem; margin-top: .52rem; color: var(--muted); font-weight: 550; }
+    .intro { max-width: 42rem; text-align: justify; hyphens: auto; margin-top: 1rem; }
+    .internships { margin-top: .7rem; }
+    .portrait-frame { width: 100%; aspect-ratio: 1 / 1.12; overflow: hidden; border-radius: .24rem; }
+    .photo { width: 100%; height: 100%; object-fit: cover; object-position: center top; transform: scale(1.72); transform-origin: center top; }
+    .links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; }
+    .about .links { margin-top: 1rem; }
+    .links a { font-size: .92rem; font-weight: 640; }
+    .resume { padding: .34rem .64rem; border: 1px solid #9eb5cb; border-radius: .24rem; text-decoration: none; }
+    .resume:hover { background: var(--surface); }
+    section, article { scroll-margin-top: 1.35rem; }
+    .section { border-top: 1px solid var(--rule); padding-block: 2.05rem 2.65rem; }
+    .section h2 { margin-bottom: 1.02rem; }
+    .appointments { list-style: none; padding: 0; margin: 0; }
+    .appointment { display: grid; grid-template-columns: 12.4rem minmax(0,1fr); gap: .25rem 1.2rem; padding-block: .76rem; }
+    .appointment + .appointment { border-top: 1px solid var(--rule); }
+    .dates { color: var(--muted); font-size: .89rem; }
+    .employer { font-size: .94rem; color: var(--muted); margin-top: .16rem; }
+    .appointment .detail { margin-top: .35rem; }
+    .education { margin-top: .9rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+    .education dl { display: grid; grid-template-columns: minmax(15rem, .94fr) minmax(0, 1.06fr); column-gap: 1.25rem; row-gap: .46rem; margin: .55rem 0 0; }
+    .education dt { font-weight: 590; }
+    .education dd { margin: 0; color: var(--muted); font-size: .93rem; }
+    .research-index { justify-content: flex-start; gap: .05rem 1.12rem; margin: -.55rem 0 1.35rem; }
+    .research-index a { color: var(--link); text-decoration: underline; }
+    .research-lead p { margin-top: .48rem; max-width: 62rem; }
+    .research-lead { padding-bottom: 1.2rem; }
+    .research-visuals { display: grid; grid-template-columns: minmax(0,1.23fr) minmax(0,.72fr) minmax(0,1.05fr); gap: 1rem; align-items: start; margin-block: .94rem 1rem; }
+    .research-visuals img, .research-figure img { width: 100%; height: auto; object-fit: contain; background: var(--surface); border: 1px solid var(--rule); border-radius: .2rem; }
+    .research-visuals img { height: clamp(9.75rem,18vw,14rem); background: #fff; }
+    .project-resources { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .75rem; }
+    .project-resources h4 { font-size: .91rem; font-weight: 660; color: var(--ink); margin: 0; }
+    figcaption { color: var(--muted); font-size: .84rem; line-height: 1.45; margin-top: .4rem; }
+    .research-line { display: grid; grid-template-columns: minmax(0,.56fr) minmax(0,.44fr); align-items: start; gap: .88rem 1.4rem; padding-block: 1.2rem; border-top: 1px solid var(--rule); }
+    .research-line p { margin-top: .4rem; }
+    .research-line .links { margin-top: .4rem; }
+    .research-figure img { max-height: 13.7rem; }
+    .section-header { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; margin-bottom: .3rem; }
+    .section-header h2 { margin-bottom: .65rem; }
+    .section-header a { font-size: .92rem; font-weight: 620; }
+    .paper { display: grid; grid-template-columns: minmax(0, .35fr) minmax(0, .65fr); align-items: start; gap: 1.05rem 1.4rem; padding-block: 1.2rem; border-top: 1px solid var(--rule); }
+    .paper h3 { font-size: 1.21rem; }
+    .paper h3 a, .paper h3 a:visited { color: var(--ink); text-decoration: none; }
+    .paper h3 a:hover { color: var(--link); text-decoration: underline; }
+    .paper h3 + p, .paper p + p { margin-top: .37rem; }
+    .paper .authors { color: var(--muted); font-size: .92rem; }
+    .venue { font-size: .9rem; font-weight: 630; color: var(--link); }
+    .paper .links { margin-top: .55rem; }
+    .paper-figure img { width: 100%; height: auto; max-height: 14.1rem; object-fit: contain; background: var(--surface); border: 1px solid var(--rule); border-radius: .18rem; }
+    .eccv-media { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr); gap: 1.05rem 1.4rem; }
+    .eccv-media h4 { font-size: .94rem; font-weight: 660; color: var(--ink); margin: 0 0 .42rem; }
+    .video-shell, .poster-shell { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); border: 1px solid var(--rule); border-radius: .2rem; }
+    .video-shell iframe { width: 100%; height: 100%; border: 0; }
+    .video-shell img, .poster-shell img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .poster-link { display: block; font-size: .84rem; }
+    .poster-label { display: inline-block; margin-top: .4rem; }
+    footer { border-top: 1px solid var(--rule); padding-block: 1.65rem 2.65rem; }
+    footer .links { margin-top: .55rem; }
+    footer a { overflow-wrap: anywhere; }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-reveal].revealed { animation: section-entrance .56s ease-out; }
+      @keyframes section-entrance {
+        from { opacity: .65; transform: translateY(11px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 2.35rem); }
+      .masthead { min-height: 3.35rem; }
+      .about { grid-template-columns: minmax(0,1fr) minmax(7rem, 9.8rem); gap: 1rem; }
+      .appointment { grid-template-columns: minmax(0,1fr); }
+      .research-visuals { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .paper { grid-template-columns: minmax(0,.33fr) minmax(0,.67fr); gap: .9rem; }
+      .paper h3 { font-size: 1.12rem; }
+      .education dl { grid-template-columns: minmax(0,1fr); row-gap: .14rem; }
+      .education dd { margin-bottom: .4rem; }
+    }
+    @media (max-width: 515px) {
+      .masthead { padding-block: .45rem; flex-wrap: wrap; gap: 0 .6rem; }
+      nav { justify-content: start; }
+      nav a { font-size: .84rem; }
+      .about { grid-template-columns: minmax(0,1fr) clamp(5.7rem, 23vw, 7rem); }
+      .about-copy { display: contents; }
+      .about-name { grid-column: 1; grid-row: 1; align-self: center; }
+      .about h1 { font-size: clamp(1.8rem, 8.7vw, 2.6rem); }
+      .affiliation { font-size: .9rem; }
+      .portrait-frame { grid-column: 2; grid-row: 1; }
+      .bio-text { grid-column: 1 / -1; }
+      .intro { margin-top: 0; }
+      .research-visuals, .research-line, .eccv-media, .paper { grid-template-columns: minmax(0,1fr); }
+      .research-visuals img { height: auto; max-height: 15rem; }
+      .paper .paper-figure { grid-row: 2; }
+      .paper-figure img { max-height: 13rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to main content</a>
+  <header>
+    <div class="wrap masthead">
+      <a class="home" href="#about">Shehan Senavirathna</a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="about" id="about" aria-labelledby="name">
+      <div class="about-copy">
+        <div class="about-name">
+          <h1 id="name">Shehan Senavirathna</h1>
+          <p class="affiliation">Ph.D. student in Electrical Engineering · Rensselaer Polytechnic Institute</p>
+        </div>
+        <div class="bio-text">
+          <p class="intro">I work with <a href="https://faculty.rpi.edu/rich-radke">Prof. Richard Radke</a> on computer vision and probabilistic machine learning for video understanding. I study how models recognize actions, locate them in time, and express uncertainty about unfamiliar behavior. My research considers how appearance, motion, speech, and language contribute to these tasks.</p>
+          <p class="internships">I am seeking a <strong>Summer 2027 research internship</strong> in video understanding, multimodal perception, or reliable machine learning.</p>
+          <div class="links">
+            <a class="resume" href="./Shehan_Senavirathna_CV.pdf" download>Download CV</a>
+            <a href="https://scholar.google.com/citations?user=_256Qs0AAAAJ">Google Scholar</a>
+            <a href="https://www.linkedin.com/in/shehan-senavirathna/">LinkedIn</a>
+            <a href="https://github.com/shezwad">GitHub</a>
+          </div>
+        </div>
+      </div>
+      <figure class="portrait-frame"><img class="photo" src="./assets/portrait.webp" width="639" height="660" alt="Portrait of Shehan Senavirathna"></figure>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title" data-reveal>
+      <h2 id="experience-title">Experience</h2>
+      <ul class="appointments">
+        <li class="appointment">
+          <p class="dates">Aug 2023–present</p>
+          <div>
+            <h3>Graduate Research Assistant</h3>
+            <p class="employer">Rensselaer Polytechnic Institute, USA</p>
+            <p class="detail">My research covers action recognition, temporal localization, and uncertainty estimation in video. On Video LINCS, I study gait-based person re-identification using 3D motion and estimated body dynamics.</p>
+          </div>
+        </li>
+        <li class="appointment">
+          <p class="dates">2024–2025</p>
+          <div>
+            <h3>Graduate Teaching Assistant</h3>
+            <p class="employer">Rensselaer Polytechnic Institute, USA</p>
+            <p class="detail">Supported Electric Circuits, Signals and Systems, and Computational Creativity.</p>
+          </div>
+        </li>
+        <li class="appointment">
+          <p class="dates">Mar 2022–Mar 2023</p>
+          <div>
+            <h3>Research Assistant</h3>
+            <p class="employer">Centre for Defence Research and Development, Sri Lanka</p>
+            <p class="detail">Contributed to a computer vision project for COVID-19 risk assessment and containment decision support in collaboration with the University of Peradeniya.</p>
+          </div>
+        </li>
+        <li class="appointment">
+          <p class="dates">Oct 2021–Mar 2022</p>
+          <div>
+            <h3>Teaching Assistant</h3>
+            <p class="employer">University of Peradeniya, Sri Lanka</p>
+          </div>
+        </li>
+      </ul>
+      <div class="education">
+        <h3>Education</h3>
+        <dl>
+          <dt>Ph.D. in Electrical Engineering (ECSE)</dt><dd>Rensselaer Polytechnic Institute, USA · 2023–present</dd>
+          <dt>M.S. in Electrical Engineering</dt><dd>Rensselaer Polytechnic Institute, USA · Dec 2026</dd>
+          <dt>B.Sc. Engineering in Electrical and Electronic Engineering</dt><dd>University of Peradeniya, Sri Lanka · 2021</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div data-reveal>
+        <h2 id="research-title">Research</h2>
+        <nav class="research-index" aria-label="Research projects">
+          <a href="#video-lincs">Video LINCS</a>
+          <a href="#action-recognition">Action recognition</a>
+          <a href="#temporal-localization">Action localization</a>
+          <a href="#group-conversations">Group conversations</a>
+          <a href="#arclight">ARCLIGHT</a>
+        </nav>
+      </div>
+      <article id="video-lincs" class="research-lead" data-reveal>
+        <h3>Video LINCS · Gait recognition and body dynamics</h3>
+        <p>I study gait recognition from RGB video tracklets, each a sequence of frames that follows one person. I compare appearance with 3D joint trajectories and model-estimated forces and joint torques during walking. I evaluate which cues help match the same person across cameras when viewpoint or clothing changes.</p>
+        <div class="research-visuals">
+          <figure>
+            <img src="./assets/wham-gait-mesh-sequence.webp" width="349" height="219" loading="lazy" alt="Five blue 3D meshes show one person walking across successive frames">
+            <figcaption>3D body meshes reconstructed from five frames of one walking clip. Cropped from the WHAM output in <a href="https://arxiv.org/html/2312.07531v2#S4.F5">Shin et al., Figure 5</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/opencap-gait-loading.webp" width="515" height="655" loading="lazy" alt="Walking silhouettes with arrows for a contact force and a rotational moment at the knee">
+            <figcaption>Knee contact force (green) and knee adduction moment (black) during walking. Diagram cropped from <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1011462#pcbi.1011462.g003">Uhlrich et al., OpenCap, Figure 3</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/mevid-tracklets.webp" width="1062" height="474" loading="lazy" alt="Groups of camera crops showing the same participants in different views and outfits">
+            <figcaption>The colored outlines group crops of the same person across camera views and clothing changes. Cropped from <a href="https://mevadata.org/#mevid">MEVID</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+          </figure>
+        </div>
+        <div class="project-resources">
+          <h4>Project resources</h4>
+          <div class="links">
+            <a href="https://www.iarpa.gov/images/OA-Slicksheets/Video%20LINCS_SlickSheet_02262026.pdf">IARPA program brief (PDF)</a>
+            <a href="https://expedition-technology.com/news/iarpa-video-lincs-award/">RPI partnership announcement</a>
+            <a href="https://eecs.utk.edu/santos-villalobos-qi-contribute-1m-video-lincs-project/">University of Tennessee project story and photos</a>
+          </div>
+        </div>
+      </article>
+      <article class="research-line" id="action-recognition" data-reveal>
+        <div>
+          <h3>Open-set action recognition</h3>
+          <p>I study how video models recognize familiar actions and flag unseen ones. I trace uncertainty to the regions and moments in a clip that contribute to it, then use that evidence to refine the model.</p>
+          <div class="links"><a href="#eccv">ECCV paper, presentation, and poster</a><a href="#fg">IEEE FG paper</a></div>
+        </div>
+        <figure class="research-figure">
+          <img src="./assets/fg26-saliency.webp" width="715" height="535" loading="lazy" alt="Example action clips and two rows of heatmaps showing which video regions influence the model">
+          <figcaption>Original video frames (top), saliency for known actions (middle), and contrastive saliency (bottom). Cropped from <a href="#fg">Guo et al., IEEE FG 2026, Figure 3</a>.</figcaption>
+        </figure>
+      </article>
+      <article class="research-line" id="temporal-localization" data-reveal>
+        <div>
+          <h3>Temporal action localization</h3>
+          <p>I study how to locate the start and end of actions in untrimmed video and determine whether each interval contains a known action.</p>
+        </div>
+        <figure class="research-figure">
+          <img src="./assets/temporal-action-example.webp" width="1100" height="426" loading="lazy" alt="Six frames show a person sitting down, with a bracket marking the start and end of the action">
+          <figcaption>Six motion-study frames with an added bracket marking the start and end of sitting down. Adapted from <a href="https://www.nga.gov/artworks/166954-plate-number-518-sitting-down-rising-etc">Eadweard Muybridge, Plate 518, National Gallery of Art</a>, public domain.</figcaption>
+        </figure>
+      </article>
+      <article class="research-line" id="group-conversations" data-reveal>
+        <div>
+          <h3>Multimodal social action localization</h3>
+          <p>I align video, audio, and transcripts to locate proposals, agreements, and denials in group conversations. I study how each source contributes to detecting these events and identifying their start and end times.</p>
+        </div>
+        <figure class="research-figure">
+          <img src="./assets/multimodal-social-example.webp" width="1100" height="453" loading="lazy" alt="A schematic timeline aligns video, audio, and transcript cues with a proposal and an agreement">
+          <figcaption>Illustrative timeline aligning video, an audio waveform, and transcript excerpts for a proposal and an agreement.</figcaption>
+        </figure>
+      </article>
+      <article class="research-line" id="arclight" data-reveal>
+        <div>
+          <h3>ARCLIGHT · DARPA ECOLE</h3>
+          <p>As part of RPI’s perception group, I worked with Boston Fusion on a system that learns concepts from visual examples and human feedback. My contributions included organizing actions into categories and examining which visual cues distinguish familiar actions from unseen ones.</p>
+          <div class="links"><a href="https://ceur-ws.org/Vol-3953/366.pdf">ARCLIGHT project paper</a></div>
+        </div>
+        <figure class="research-figure">
+          <img src="./assets/arclight-wheel-example.webp" width="862" height="522" loading="lazy" alt="ARCLIGHT demo with a question about a bicycle wheel and the system’s examples of wheels">
+          <figcaption>ARCLIGHT responds to a question about wheels with a description and examples of front and rear bicycle wheels. <a href="https://ceur-ws.org/Vol-3953/366.pdf#page=3">McCusker et al., Figure 3</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <div class="section-header" data-reveal>
+        <h2 id="publications-title">Publications</h2>
+        <a href="https://scholar.google.com/citations?user=_256Qs0AAAAJ">Google Scholar</a>
+      </div>
+      <article class="paper" id="eccv" data-reveal>
+        <figure class="paper-figure">
+          <img src="./assets/eccv-2026-figure2b-samples.webp" width="1400" height="941" loading="lazy" alt="Video examples of cutting in a kitchen, swinging, and shooting a basketball alongside their attention maps">
+          <figcaption>Video frames (top) and their attention maps (bottom) for cutting, swinging, and a basketball shot. Cropped from Senavirathna et al., ECCV 2026, Figure 2(b).</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://doi.org/10.1007/978-3-032-37095-2_13">Bayesian Uncertainty Attribution-Guided Fine-Tuning for Open-Set Action Recognition</a></h3>
+          <p class="authors"><strong>Shehan Senavirathna</strong>, Hongji Guo, Qiang Ji</p>
+          <p class="venue">ECCV 2026</p>
+          <p>We use motion cues and uncertainty estimates during training to help video models distinguish familiar actions from unseen ones.</p>
+          <div class="links"><a href="https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/15152.pdf">Read the paper</a></div>
+        </div>
+        <div class="eccv-media">
+          <figure>
+            <h4>ECCV 2026 presentation</h4>
+            <div class="video-shell">
+              <iframe src="https://www.youtube-nocookie.com/embed/EyOkQfSxl7M" title="Shehan Senavirathna’s ECCV 2026 paper presentation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <figcaption><a href="https://youtu.be/EyOkQfSxl7M">Watch on YouTube</a></figcaption>
+          </figure>
+          <figure>
+            <h4>ECCV 2026 poster</h4>
+            <a class="poster-link" href="./assets/eccv-2026-poster.pdf" target="_blank" rel="noopener">
+              <span class="poster-shell"><img src="./assets/eccv-2026-poster.webp" width="2048" height="1462" loading="lazy" alt=""></span>
+              <span class="poster-label">Open full poster (PDF)</span>
+            </a>
+          </figure>
+        </div>
+      </article>
+      <article class="paper" id="fg" data-reveal>
+        <figure class="paper-figure">
+          <img src="./assets/fg26.webp" width="988" height="344" loading="lazy" alt="Method overview showing motion cues, action predictions, and a check for uncertain clips">
+          <figcaption>The recognition pipeline applies contrastive analysis to clips initially flagged as unknown. Guo et al., IEEE FG 2026, Figure 1.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://doi.org/10.1109/FG67764.2026.11556926">Bayesian Contrastive Augmented Open-set Action Recognition</a></h3>
+          <p class="authors">Hongji Guo, <strong>Shehan Senavirathna</strong>, Qiang Ji</p>
+          <p class="venue">IEEE FG 2026</p>
+          <p>We compare visual evidence for known actions with evidence that helps explain why the model flagged a clip as unfamiliar.</p>
+          <div class="links"><a href="https://doi.org/10.1109/FG67764.2026.11556926">Read the paper</a></div>
+        </div>
+      </article>
+      <article class="paper" data-reveal>
+        <figure class="paper-figure">
+          <img src="./assets/conductor.webp" width="988" height="376" loading="lazy" alt="Close-up images of overhead conductor samples with color changes, strand damage, and burn damage">
+          <figcaption>Prepared conductor samples showing color defects, strand damage, and burn damage from left to right. Senavirathna et al., IEEE ICIIS 2023, Figure 4.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://doi.org/10.1109/ICIIS58898.2023.10253531">Image-Based Condition Monitoring of Transmission Line Conductors Using Image Processing and Deep Neural Networks</a></h3>
+          <p class="venue">IEEE ICIIS 2023 · First author</p>
+          <p>We use visible-light images to locate and classify surface defects and infrared images to assess conductor aging.</p>
+        </div>
+      </article>
+      <article class="paper" data-reveal>
+        <figure class="paper-figure">
+          <img src="./assets/wearable-imu.webp" width="1100" height="760" loading="lazy" alt="Front and back views of the wearable motion-sensor prototype">
+          <figcaption>Front and back views of the wearable inertial-sensor prototype. Cropped from Wijethunga et al., Figure 3.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2303.16468">IMU-based Modularized Wearable Device for Human Motion Classification</a></h3>
+          <p class="venue">arXiv 2023 · Co-author</p>
+          <p>We built a modular motion-sensing wearable and used its signals to classify hand gestures and walking patterns.</p>
+        </div>
+      </article>
+      <article class="paper" data-reveal>
+        <figure class="paper-figure">
+          <img src="./assets/vehicle.webp" width="980" height="620" loading="lazy" alt="Fourteen traffic frames showing a car retained under the same tracking ID">
+          <figcaption>Fourteen video frames show the same vehicle labeled car-3. Perera et al., Figure 7.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://doi.org/10.1109/ICIAfS52090.2021.9606052">Vehicle Tracking Based on an Improved DeepSORT Algorithm and the YOLOv4 Framework</a></h3>
+          <p class="venue">ICIAfS 2021 · Co-author</p>
+          <p>We link detections across video frames to keep track of a vehicle as it moves through a scene.</p>
+        </div>
+      </article>
+    </section>
+    <footer id="contact" data-reveal>
+      <h2>Contact</h2>
+      <div class="links">
+        <a href="mailto:senavk@rpi.edu">senavk@rpi.edu</a>
+        <a href="mailto:shehan.senevirathna@gmail.com">shehan.senevirathna@gmail.com</a>
+        <a href="https://scholar.google.com/citations?user=_256Qs0AAAAJ">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/shehan-senavirathna/">LinkedIn</a>
+        <a href="https://github.com/shezwad">GitHub</a>
+      </div>
+    </footer>
+  </main>
+  <script>
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+      document.querySelectorAll('[data-reveal]').forEach(section => revealObserver.observe(section));
+    }
+  </script>
+</body>
+</html>
